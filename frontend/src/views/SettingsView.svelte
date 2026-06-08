@@ -121,7 +121,7 @@
     }
     try {
       const fetchPromise = fetch(
-        `/themes/light/${themeNum.toString().padStart(2, "0")}.json`
+        `themes/light/${themeNum.toString().padStart(2, "0")}.json`
       )
         .then(async (r) => {
           if (!r.ok) {
@@ -154,7 +154,7 @@
     }
     try {
       const fetchPromise = fetch(
-        `/themes/dark/${themeNum.toString().padStart(2, "0")}.json`
+        `themes/dark/${themeNum.toString().padStart(2, "0")}.json`
       )
         .then(async (r) => {
           if (!r.ok) {
@@ -262,7 +262,7 @@
         }}"
       >
         {#if loadingDark}
-          <Icon url="/icons/loading.svg" />
+          <Icon url="icons/loading.svg" />
         {/if}
         Generate Dark Mode
       </Button>
@@ -272,7 +272,7 @@
         }}"
       >
         {#if loadingLight}
-          <Icon url="/icons/loading.svg" />
+          <Icon url="icons/loading.svg" />
         {/if}
         Generate Light Mode
       </Button>

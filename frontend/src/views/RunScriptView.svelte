@@ -253,11 +253,11 @@
   <div class="actions">
     <Button on:click="{() => (runScriptPromise = runLoadedScript())}">
       {#await runScriptPromise}
-        <Icon url="/icons/loading.svg" />
+        <Icon url="icons/loading.svg" />
       {:then _}
         <!---->
       {:catch _}
-        <Icon url="/icons/error.svg" />
+        <Icon url="icons/error.svg" />
       {/await}
       Run script
     </Button>

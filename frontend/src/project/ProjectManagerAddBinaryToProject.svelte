@@ -49,7 +49,7 @@
   <FileBrowser bind:files="{files}" />
   {#if f}
     <Button on:click="{addBinaryToProject}"
-      ><Icon url="/icons/binary.svg" /> Add Binary to Project</Button
+      ><Icon url="icons/binary.svg" /> Add Binary to Project</Button
     >
   {/if}
 </div>

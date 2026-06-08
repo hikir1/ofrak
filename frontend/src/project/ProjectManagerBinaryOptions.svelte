@@ -51,7 +51,7 @@
   let toolbarButtons = [
     {
       text: "Delete Binary",
-      iconUrl: "/icons/trash.svg",
+      iconUrl: "icons/trash.svg",
       shortcut: "D",
       onclick: () => {
         deleteBinary;
