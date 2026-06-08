@@ -56,11 +56,16 @@ export function loadSettings(forceReset) {
     // allows fields in defaultSettings which don't exist in prevSettings (i.e. a new setting has
     // been introduced since user saved their own settings) to still be populated, with default.
     const merged = { ...defaultSettings, ...prevSettings };
-    // A previously-saved empty backendUrl means "auto" — resolve it to where
-    // the frontend is served from now (which may differ from where it was
-    // saved, e.g. a different reverse-proxy prefix), rather than the root.
-    if (!merged.backendUrl) {
-      merged.backendUrl = servedBase();
+    // backendUrl is a property of WHERE the GUI is served, not a saved user
+    // preference. localStorage is shared across everything on this origin, so a
+    // value one deployment persisted (e.g. a reverse proxy serving the GUI at
+    // "/some/prefix/") must not leak into another served at a different prefix.
+    // Under a subpath, always use the current served base; only at the origin
+    // root does an empty value mean "same origin" while still honoring a custom
+    // backend the user explicitly configured.
+    const base = servedBase();
+    if (base !== "" || !merged.backendUrl) {
+      merged.backendUrl = base;
     }
     return merged;
   } catch {
