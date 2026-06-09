@@ -1,6 +1,11 @@
 registry: "redballoonsecurity/ofrak"
 base_image_name: "ghidra-base"
 image_name: "ghidra"
+# Overridden from the OFRAK default (python:3.9-slim) because heart-worker's
+# deps (claude-agent-sdk / mcp) require >=3.10 and run in-process with OFRAK.
+# 3.12 matches the backend image (backend/Dockerfile: FROM python:3.12-slim)
+# and is the newest version still within OFRAK's tested support range.
+python_image: "python:3.12-slim-bookworm"
 packages_paths:
   [
     "ofrak_type",
