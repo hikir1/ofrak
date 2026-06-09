@@ -42,8 +42,10 @@
     selectedResource,
     settings,
     dataLength,
+    resourceNodeDataMap,
   } from "./stores.js";
   import { keyEventToString, shortcuts } from "./keyboard.js";
+  import { installEmbedControl } from "./embed_control.js";
 
   printConsoleArt();
 
@@ -143,6 +145,17 @@ Answer by running riddle.answer('your answer here') from the console.`);
     },
   };
   window.riddle.ask();
+
+  // Expose a generic postMessage control surface for a same-origin host page
+  // that embeds this GUI in an iframe (inert otherwise). `resources` is this
+  // component's id->RemoteResource map; pass a getter so the shim always reads
+  // the current binding. App is the root component (never unmounts), so the
+  // returned uninstaller is unused and no onDestroy is needed.
+  installEmbedControl({
+    resourceFor: (id) => resources[id],
+    selected,
+    resourceNodeDataMap,
+  });
 
   // Use colors from settings
   const docstyle = document.documentElement.style;

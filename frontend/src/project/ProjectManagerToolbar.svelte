@@ -10,7 +10,7 @@
   toolbarButtons = [
     {
       text: "Back",
-      iconUrl: "/icons/back-arrow.svg",
+      iconUrl: "icons/back-arrow.svg",
       shortcut: "b",
       onclick: async (e) => {
         showProjectManager = false;
@@ -18,13 +18,13 @@
     },
     {
       text: "Launch",
-      iconUrl: "/icons/run.svg",
+      iconUrl: "icons/run.svg",
       shortcut: "l",
       onclick: openProject,
     },
     {
       text: "Add Binary",
-      iconUrl: "/icons/binary.svg",
+      iconUrl: "icons/binary.svg",
       shortcut: "B",
       onclick: async (e) => {
         focus = { object: ProjectManagerAddBinaryToProject, args: {} };
@@ -32,7 +32,7 @@
     },
     {
       text: "Add Script",
-      iconUrl: "/icons/document.svg",
+      iconUrl: "icons/document.svg",
       shortcut: "S",
       onclick: async (e) => {
         focus = { object: ProjectManagerAddScriptToProject, args: {} };
@@ -40,7 +40,7 @@
     },
     {
       text: "Save",
-      iconUrl: "/icons/disk.svg",
+      iconUrl: "icons/disk.svg",
       shortcut: "s",
       onclick: async (e) => {
         await fetch(`${$settings.backendUrl}/save_project_data`, {
@@ -51,7 +51,7 @@
     },
     {
       text: "Reset",
-      iconUrl: "/icons/reset.svg",
+      iconUrl: "icons/reset.svg",
       shortcut: "R",
       onclick: async (e) => {
         await fetch(`${$settings.backendUrl}/reset_project`, {

@@ -417,7 +417,9 @@
     const linkedId = window.location.hash.slice(1);
     getResourcesFromHash(linkedId).catch((error) => {
       console.error(error);
-      window.location.replace("/");
+      // Reset to the served path (which may be a reverse-proxy subpath, not the
+      // origin root), clearing the unresolvable hash.
+      window.location.replace(window.location.pathname);
     });
   }
 
